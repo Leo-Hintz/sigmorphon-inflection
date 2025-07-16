@@ -11,6 +11,8 @@ def preprocess(filepath):
     processed = pd.DataFrame()
     
     # combine lemma and msd
+    # remove special characters from msds
+    df['msd'] = df['msd'].apply(lambda x: x.replace(';', '').replace('(', '').replace(')', ''))
     processed['input'] =  df['msd'] + '<MSD_SEP>' + df['lemma']
     
     processed['target'] = df['label']

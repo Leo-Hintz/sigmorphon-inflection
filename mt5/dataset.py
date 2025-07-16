@@ -9,9 +9,9 @@ class SigmorphonInflectionDataset(Dataset):
         #use speical token to seperate lemma and msd vectors
         #(vectorize msds to allow the model to learn the structure of this)
         df = preprocess(filepath)
-        tokenizer.add_special_tokens({'additional_special_tokens': ['<SEP>']})
+        tokenizer.add_special_tokens({'additional_special_tokens': ['<MSD_SEP>']})
         
-        # tokenize and vectorize
+        # -- tokenize inputs and targets --
         self.model_inputs = tokenizer(
             list(df['input']),
             padding=True,
